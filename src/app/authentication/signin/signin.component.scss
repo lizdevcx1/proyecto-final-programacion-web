@@ -1,0 +1,48 @@
+
+// panel izquierdo del login, mismo degradado turquesa del header
+.left-panel {
+    width: 100%;
+    height: 100%;
+    margin-left: 80px;
+    box-sizing: border-box;
+    padding: 48px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(to right, #0fdbdc, #1ab5b9);
+    color: #fff;
+}
+
+.left-panel-title {
+    font-size: 2.5rem;
+    font-weight: 600;
+    margin-bottom: 12px;
+}
+
+.left-panel-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+    margin-bottom: 32px;
+}
+
+.left-panel-features {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+
+    li {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 16px;
+        font-size: 1rem;
+
+        mat-icon {
+            color: #fff;
+        }
+    }
+}
+
+.auth-container {
+    background-color: white;
+}

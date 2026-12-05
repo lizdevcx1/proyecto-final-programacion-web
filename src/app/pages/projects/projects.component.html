@@ -1,0 +1,106 @@
+<section class="content">
+  <div class="content-block">
+    @for (breadscrum of breadscrums; track breadscrum) {
+      <div class="block-header">
+        <!-- breadcrumb -->
+        <app-breadcrumb [title]="breadscrum.title" [items]="breadscrum.items" [active_item]="breadscrum.active">
+        </app-breadcrumb>
+      </div>
+    }
+    <div class="row clearfix">
+      <div id="card-search">
+        <div class="card col-md-12">
+          <div class="body">
+            <form [formGroup]="projectFormSearchFilter" class="row col-md-12 col-lg-12">
+              <div class="col-md-6 col-lg-6 col-sm-6 col-xs-6 mb-3">
+                <mat-form-field class="w-100" appearance="outline">
+                  <mat-label>Nombre</mat-label>
+                  <input matInput formControlName="name">
+                </mat-form-field>
+              </div>
+            </form>
+
+            <div class="materialTableHeader">
+              <div class="left">
+                <ul class="header-buttons-left ms-0">
+                  <li class="tbl-title">
+                    <h2>Lista proyectos</h2>
+                  </li>
+                </ul>
+              </div>
+              @if (esAdmin) {
+                <div class="right">
+                  <ul class="tbl-export-btn">
+                    <li>
+                      <button mat-flat-button class="bg-cyan" (click)="openModalCreateProject()">Crear proyecto</button>
+                    </li>
+                  </ul>
+                </div>
+              }
+            </div>
+
+            @if (errorMessage) {
+              <div class="no-data-message">
+                {{ errorMessage }}
+              </div>
+            }
+
+            <div class="table-responsive">
+              <table mat-table [dataSource]="dataSource" class="w-100">
+                @if (isLoading) {
+                  <mat-spinner class="loading-spinner"></mat-spinner>
+                }
+                <ng-container matColumnDef="nombre">
+                  <th mat-header-cell *matHeaderCellDef> Nombre </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.nombre }} </td>
+                </ng-container>
+                <ng-container matColumnDef="descripcion">
+                  <th mat-header-cell *matHeaderCellDef> Descripción </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.descripcion }} </td>
+                </ng-container>
+                <ng-container matColumnDef="fecha_creacion">
+                  <th mat-header-cell *matHeaderCellDef width="15%"> Fecha de creación </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.fecha_creacion | date:'medium' }} </td>
+                </ng-container>
+                <ng-container matColumnDef="total_usuarios">
+                  <th mat-header-cell *matHeaderCellDef width="10%"> Usuarios </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.usuarios?.length || 0 }} </td>
+                </ng-container>
+                <ng-container matColumnDef="administrador">
+                  <th mat-header-cell *matHeaderCellDef width="15%"> Administrador </th>
+                  <td mat-cell *matCellDef="let element"> {{ element.administrador?.nombre || '-' }} </td>
+                </ng-container>
+                <ng-container matColumnDef="action">
+                  <th mat-header-cell *matHeaderCellDef width="15%"> Acciones </th>
+                  <td mat-cell *matCellDef="let element">
+                    <button mat-icon-button matTooltip="ver detalle" (click)="goToProjectDetail(element.id)">
+                      <mat-icon>visibility</mat-icon>
+                    </button>
+                    @if (esAdmin) {
+                      <button mat-icon-button matTooltip="actualizar proyecto" (click)="openModalUpdateProject(element)">
+                        <mat-icon>edit</mat-icon>
+                      </button>
+                      <button mat-icon-button matTooltip="eliminar proyecto" (click)="deleteProject(element.id)">
+                        <mat-icon>delete</mat-icon>
+                      </button>
+                    }
+                  </td>
+                </ng-container>
+                <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+                <tr mat-row *matRowDef="let row; columns: displayedColumns;"></tr>
+              </table>
+              @if (dataSource && dataSource.data && dataSource.data.length === 0 && !errorMessage) {
+                <div class="no-data-message">
+                  No hay información disponible.
+                </div>
+              }
+
+              <mat-paginator [pageSize]="5" showFirstLastButtons [pageSizeOptions]="[5, 10, 15]">
+              </mat-paginator>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
